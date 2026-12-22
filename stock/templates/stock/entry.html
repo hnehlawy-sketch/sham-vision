@@ -1,0 +1,9 @@
+{% extends 'stock/base.html' %}{% load stock_display %}{% block title %}{{ title }} | شام فيجين{% endblock %}{% block content %}<section class="form-page">
+<p class="crumb"><a href="{% url 'stock' %}">أرصدة الأصناف</a>{% if item %} / <a href="{% url 'item' item.pk %}">{{ item.name }}</a>{% endif %}</p><h1>{{ title }}</h1>
+{% if item %}<p class="item-ref"><bdi dir="ltr">{{ item.code }}</bdi> · {{ item.name }} · {{ item.unit }}</p>{% endif %}
+{% if operation == 'unit' %}<p class="hint">حدّد كم {{ item.unit }} تعادل وحدة بديلة واحدة. تعديل المعامل لا يغيّر السجلات السابقة.</p>{% endif %}
+{% if operation == 'opening' %}<p class="hint">أدخل صفر فقط إذا عدّيت الصنف فعلاً ولم تجد منه أي كمية.</p>{% endif %}
+{% if operation == 'periodic' or operation == 'movement' %}<p class="count-band">الرصيد الحالي <strong><bdi dir="ltr">{{ item.balance|quantity_text }}</bdi></strong> {{ item.unit }}</p>{% endif %}
+{% if operation == 'periodic' %}<p class="hint">أدخل الكمية الفعلية. إذا اختلف عن الرصيد، تُسجّل تسوية بالفرق تلقائياً.</p>{% endif %}
+{% if original %}<p class="hint">سيُسجّل عكس الحركة <bdi dir="ltr">#{{ original.pk }}</bdi> دون حذف الحركة أو تغيير تاريخها.</p>{% endif %}
+{% include 'stock/errors.html' %}<form method="post">{% csrf_token %}{% for hidden in form.hidden_fields %}{{ hidden }}{% endfor %}{% for field in form.visible_fields %}<div class="field">{{ field.label_tag }}{{ field }}{% if field.help_text %}<p class="hint" id="{{ field.auto_id }}_helptext">{{ field.help_text }}</p>{% endif %}{% if field.errors %}<p class="inline-error" id="{{ field.auto_id }}_error">{{ field.errors|striptags }}</p>{% endif %}</div>{% endfor %}<div class="actions"><button class="primary" type="submit">حفظ</button>{% if item %}<a class="secondary" href="{% url 'item' item.pk %}">إلغاء</a>{% else %}<a class="secondary" href="{% url 'stock' %}">إلغاء</a>{% endif %}</div></form></section>{% endblock %}

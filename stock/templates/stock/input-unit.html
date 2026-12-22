@@ -1,0 +1,1 @@
+{% load stock_display %}{% if input and input.unit != input.base_unit %}<p class="hint">أُدخلت <bdi dir="ltr">{{ input.qty|quantity_text }}</bdi> {{ input.unit }} · كل وحدة = <bdi dir="ltr">{{ input.factor|quantity_text }}</bdi> {{ input.base_unit }} وقت التسجيل.</p>{% endif %}

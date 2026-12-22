@@ -1,0 +1,14 @@
+*.sqlite3*
+*.dump
+*.sql
+*.env
+.env*
+!.env.example
+.venv/
+__pycache__/
+*.py[cod]
+static-build/
+media/
+private/
+secrets/
+playwright-report/
